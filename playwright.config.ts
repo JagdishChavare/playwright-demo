@@ -47,7 +47,7 @@ export default defineConfig({
       name: 'chromium',
       use: {
         ...devices['Desktop Chrome'],
-        storageState: STORAGE_STATE,
+        storageState: path.join(__dirname, 'playwright/.auth/user.json'),
       },
       dependencies: ['setup'],
     },
