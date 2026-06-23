@@ -17,7 +17,7 @@ pipeline {
 
         stage('Auth Setup') {
             steps {
-                 bat 'npx playwright test --project=setup'
+                 bat 'npx playwright test'
             }
         }
 
