@@ -29,9 +29,9 @@ export default defineConfig({
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
     // baseURL: 'http://localhost:3000',
-
+    baseURL: process.env.URL || 'https://automationexercise.com',
     /* Run tests in headed mode */
-    headless: false,
+    headless: true,
 
     /* Collect trace for all tests to highlight interactions */
     trace: 'on',
@@ -41,7 +41,7 @@ export default defineConfig({
   projects: [
     {
       name: 'setup',
-      testMatch: /utils\/.*\.setup\.ts/,
+      testMatch: '**/*.setup.ts',
     },
     {
       name: 'chromium',
