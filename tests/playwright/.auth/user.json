@@ -1,0 +1,25 @@
+{
+  "cookies": [
+    {
+      "name": "csrftoken",
+      "value": "KjM1gWpeCIE5B6iIhBeXcBHIqkNNwYXnxtTqnAm1qeeeCWZ7GGRwB5U0qvjGYkoO",
+      "domain": "automationexercise.com",
+      "path": "/",
+      "expires": 1813672595.659532,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "sessionid",
+      "value": "d5vubldji2mvsi0mblzj3k8oqrphv3l2",
+      "domain": "automationexercise.com",
+      "path": "/",
+      "expires": 1783432595.321637,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": []
+}
