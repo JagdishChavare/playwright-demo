@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import fs from 'fs';
 
 /**
  * Read environment variables from file.
@@ -47,7 +48,11 @@ export default defineConfig({
       name: 'chromium',
       use: {
         ...devices['Desktop Chrome'],
-        storageState: path.join(__dirname, 'playwright/.auth/user.json'),
+        storageState: fs.existsSync(
+          path.join(__dirname, 'playwright/.auth/user.json')
+        )
+          ? path.join(__dirname, 'playwright/.auth/user.json')
+          : undefined,
       },
       dependencies: ['setup'],
     },

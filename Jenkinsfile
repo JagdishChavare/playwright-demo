@@ -17,13 +17,13 @@ pipeline {
 
         stage('Auth Setup') {
             steps {
-                bat 'npx playwright test tests/auth.setup.spec.ts'
+                 bat 'npx playwright test --project=setup'
             }
         }
 
         stage('Run Tests') {
             steps {
-                bat 'npx playwright test'
+                 bat 'npx playwright test --project=chromium'
             }
         }
     }
