@@ -1,0 +1,12 @@
+{
+    "FIRST_NAME": "Test",
+    "LAST_NAME": "User",
+    "COMPANY": "TestCompany",
+    "ADDRESS1": "123 Automation St",
+    "ADDRESS2": "Suite 400",
+    "COUNTRY": "United States",
+    "STATE": "California",
+    "CITY": "San Francisco",
+    "ZIPCODE": "94105",
+    "MOBILE": "1234567890"
+}
