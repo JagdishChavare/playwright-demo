@@ -91,7 +91,7 @@ export class SignupLoginPage {
 
   // --- Home Page Methods ---
   async navigate() {
-    await this.page.goto('https://automationexercise.com');
+    await this.page.goto('/');
   }
 
   async verifyHomePageIsVisible() {

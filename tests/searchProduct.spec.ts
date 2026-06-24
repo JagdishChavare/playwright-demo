@@ -11,7 +11,7 @@ test.describe('Search Product and Add to Cart', () => {
     const productPage = new ProductPage(page);
 
     await test.step('2. Navigate to url "http://automationexercise.com"', async () => {
-      await page.goto('http://automationexercise.com');
+      await page.goto('/');
       await loginPage.verifyHomePageIsVisible();
     });
 
