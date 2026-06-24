@@ -15,19 +15,24 @@ pipeline {
       }
     }
 
-    stage('Run Tests') {
+    stage('Setup Environment') {
       steps {
-        withCredentials([
-          string(credentialsId: 'app-url', variable: 'URL'),
-          string(credentialsId: 'app-name', variable: 'NAME'),
-          string(credentialsId: 'app-email', variable: 'EMAIL'),
-          string(credentialsId: 'app-password', variable: 'PASSWORD'),
-          string(credentialsId: 'login-mail', variable: 'LOGINMAIL'),
-          string(credentialsId: 'login-pass', variable: 'LOGINPASS')
-        ]) {
-          bat 'npx playwright test'
+        withCredentials([file(credentialsId: 'env-file', variable: 'ENV_FILE')]) {
+          bat 'copy "%ENV_FILE%" .env'
         }
       }
+    }
+
+    stage('Run Tests') {
+      steps {
+        bat 'npx playwright test'
+      }
+    }
+  }
+
+  post {
+    always {
+      bat 'if exist .env del .env'
     }
   }
 }

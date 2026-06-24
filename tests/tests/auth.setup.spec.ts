@@ -10,8 +10,10 @@ setup('authenticate', async ({ page }) => {
   });
 
   await setup.step('Perform Login', async () => {
-    await page.locator('input[data-qa="login-email"]').fill('jameshamby@yopmail.com');
-    await page.locator('input[data-qa="login-password"]').fill('Pass123!');
+    const loginEmail = process.env.LOGINMAIL || 'jameshamby@yopmail.com';
+    const loginPass = process.env.LOGINPASS || 'Pass123!';
+    await page.locator('input[data-qa="login-email"]').fill(loginEmail);
+    await page.locator('input[data-qa="login-password"]').fill(loginPass);
     await page.locator('button[data-qa="login-button"]').click();
   });
 
