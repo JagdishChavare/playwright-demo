@@ -44,13 +44,18 @@ pipeline {
     }
   }
 
-  post {
-    always {
-      bat 'if exist .env del .env'
+ post {
+  always {
+    emailext (
+      to: 'jagdish.chavare@theonetechnologies.co.in',
+      subject: "Playwright Test Report - ${currentBuild.result}",
+      body: "Allure report generated. Check Jenkins build: ${BUILD_URL}",
+      attachmentsPattern: 'allure-report/index.html'
+    )
 
-      // optional cleanup (recommended)
-      bat 'if exist allure-results rmdir /s /q allure-results'
-      bat 'if exist allure-report rmdir /s /q allure-report'
-    }
+    bat 'if exist .env del .env'
+    bat 'if exist allure-results rmdir /s /q allure-results'
+    bat 'if exist allure-report rmdir /s /q allure-report'
   }
+}
 }
