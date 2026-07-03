@@ -8,7 +8,7 @@ import dotenv from 'dotenv';
 import path from 'path';
 dotenv.config({ path: path.resolve(__dirname, '.env') });
 
-const STORAGE_STATE = path.join(__dirname, 'playwright/.auth/user.json');
+const STORAGE_STATE = path.join(__dirname, 'tests/playwright/.auth/user.json');
 
 /**
  * See https://playwright.dev/docs/test-configuration.
