@@ -5,17 +5,17 @@
       "value": "KjM1gWpeCIE5B6iIhBeXcBHIqkNNwYXnxtTqnAm1qeeeCWZ7GGRwB5U0qvjGYkoO",
       "domain": "automationexercise.com",
       "path": "/",
-      "expires": 1813732953.831403,
+      "expires": 1814507239.098736,
       "httpOnly": false,
       "secure": false,
       "sameSite": "Lax"
     },
     {
       "name": "sessionid",
-      "value": "1o9wbro64pcrpcjeaqf88optelki313v",
+      "value": "4eoi2i5cd3h8sqmqeibdhs9ls12nw9y5",
       "domain": "automationexercise.com",
       "path": "/",
-      "expires": 1783492952.499323,
+      "expires": 1784267238.787371,
       "httpOnly": true,
       "secure": false,
       "sameSite": "Lax"
