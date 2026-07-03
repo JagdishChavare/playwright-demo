@@ -1,7 +1,7 @@
 import { Page, test, expect } from "@playwright/test";
-import { ProductPage } from "../../pages/ProductPage";
-import { ProductDetails } from "../../pages/ProductDetails";
-import { SignupLoginPage } from "../../pages/SignupLoginPage";
+import { ProductPage } from "../pages/ProductPage";
+import { ProductDetails } from "../pages/ProductDetails";
+import { SignupLoginPage } from "../pages/SignupLoginPage";
 
 test.describe("Product Details Page", async () => {
 

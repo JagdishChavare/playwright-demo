@@ -4,6 +4,9 @@ import user from '../test-data/user.json';
 
 test.describe('End-to-End User Signup and Deletion Flow', () => {
   test.use({ storageState: undefined });
+  test.beforeEach(async ({ context }) => {
+    await context.clearCookies();
+  });
   test('User can create, verify, and delete an account successfully', async ({ page }) => {
 
     // Initialize Page Object

@@ -1,6 +1,6 @@
 import test, { expect } from "playwright/test";
-import { ContactUs } from "../../pages/ContactUs";
-import { SignupLoginPage } from "../../pages/SignupLoginPage";
+import { ContactUs } from "../pages/ContactUs";
+import { SignupLoginPage } from "../pages/SignupLoginPage";
 
 
 

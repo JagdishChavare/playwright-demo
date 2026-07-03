@@ -8,13 +8,14 @@ import dotenv from 'dotenv';
 import path from 'path';
 dotenv.config({ path: path.resolve(__dirname, '.env') });
 
-const STORAGE_STATE = path.join(__dirname, 'tests/playwright/.auth/user.json');
+const STORAGE_STATE = path.join(__dirname, 'playwright/.auth/user.json');
 
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
   testDir: './tests',
+  globalSetup: require.resolve('./global-setup'),
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
@@ -35,21 +36,18 @@ export default defineConfig({
 
     /* Collect trace for all tests to highlight interactions */
     trace: 'on',
+    storageState: STORAGE_STATE,
   },
 
   /* Configure projects for major browsers */
   projects: [
-    {
-      name: 'setup',
-      testMatch: '**/auth.setup.spec.ts',
-    },
+
     {
       name: 'chromium',
       use: {
         ...devices['Desktop Chrome'],
-        storageState: STORAGE_STATE,
+
       },
-      dependencies: ['setup'],
     },
 
     // {
