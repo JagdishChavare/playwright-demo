@@ -3,7 +3,7 @@ pipeline {
 
   stages {
 
-    stage('Install') {
+    stage('Install Dependencies') {
       steps {
         bat 'npm install'
       }
@@ -28,11 +28,29 @@ pipeline {
         bat 'npx playwright test'
       }
     }
+
+    stage('Generate Allure Report') {
+      steps {
+        bat 'npx allure generate allure-results --clean -o allure-report'
+      }
+    }
+
+    stage('Publish Allure Report') {
+      steps {
+        allure includeProperties: false,
+               jdk: '',
+               results: [[path: 'allure-results']]
+      }
+    }
   }
 
   post {
     always {
       bat 'if exist .env del .env'
+
+      // optional cleanup (recommended)
+      bat 'if exist allure-results rmdir /s /q allure-results'
+      bat 'if exist allure-report rmdir /s /q allure-report'
     }
   }
 }
