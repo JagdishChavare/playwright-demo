@@ -47,7 +47,7 @@ pipeline {
  post {
   always {
     emailext (
-      to: 'yourmail@gmail.com',
+      to: 'jagdish.chavare@theonetechnologies.co.in',
       subject: "Playwright Report - ${currentBuild.result}",
       body: """
       Test execution completed.
