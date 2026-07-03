@@ -47,10 +47,17 @@ pipeline {
  post {
   always {
     emailext (
-      to: 'jagdish.chavare@theonetechnologies.co.in',
-      subject: "Playwright Test Report - ${currentBuild.result}",
-      body: "Allure report generated. Check Jenkins build: ${BUILD_URL}",
-      attachmentsPattern: 'allure-report/index.html'
+      to: 'yourmail@gmail.com',
+      subject: "Playwright Report - ${currentBuild.result}",
+      body: """
+      Test execution completed.
+
+      🔗 Allure Report:
+      ${BUILD_URL}allure/
+
+      🔗 Jenkins Build:
+      ${BUILD_URL}
+      """
     )
 
     bat 'if exist .env del .env'
