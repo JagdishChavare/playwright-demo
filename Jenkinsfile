@@ -56,7 +56,7 @@ post {
 
         // Send email with ZIP attachment
         emailext(
-            to: 'jagdish.chavare@theonetechnologies.co.in',
+            to: 'jagdish.chavare.tot@gmail.com',
             subject: "Playwright Report - ${currentBuild.currentResult}",
             body: """
             Test execution completed.
