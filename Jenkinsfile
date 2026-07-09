@@ -44,25 +44,36 @@ pipeline {
     }
   }
 
- post {
-  always {
-    emailext (
-      to: 'jagdish.chavare@theonetechnologies.co.in',
-      subject: "Playwright Report - ${currentBuild.result}",
-      body: """
-      Test execution completed.
+post {
+    always {
 
-      🔗 Allure Report:
-      ${BUILD_URL}allure/
+        // Create ZIP of Allure Report
+        bat '''
+        if exist allure-report (
+            powershell -Command "Compress-Archive -Path 'allure-report\\*' -DestinationPath 'allure-report.zip' -Force"
+        )
+        '''
 
-      🔗 Jenkins Build:
-      ${BUILD_URL}
-      """
-    )
+        // Send email with ZIP attachment
+        emailext(
+            to: 'jagdish.chavare@theonetechnologies.co.in',
+            subject: "Playwright Report - ${currentBuild.currentResult}",
+            body: """
+            Test execution completed.
 
-    bat 'if exist .env del .env'
-    bat 'if exist allure-results rmdir /s /q allure-results'
-    bat 'if exist allure-report rmdir /s /q allure-report'
-  }
+            Build: ${env.BUILD_URL}
+
+            The Allure report is attached as a ZIP file.
+            Extract the ZIP and open index.html to view the report.
+            """,
+            attachmentsPattern: 'allure-report.zip'
+        )
+
+        // Cleanup
+        bat 'if exist .env del .env'
+        bat 'if exist allure-results rmdir /s /q allure-results'
+        bat 'if exist allure-report rmdir /s /q allure-report'
+        bat 'if exist allure-report.zip del allure-report.zip'
+    }
 }
 }
