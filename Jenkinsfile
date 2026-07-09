@@ -10,6 +10,20 @@ pipeline {
             }
         }
 
+        stage('Setup Environment') {
+
+      steps {
+
+        withCredentials([file(credentialsId: 'env-file', variable: 'ENV_FILE')]) {
+
+          bat 'copy "%ENV_FILE%" .env'
+
+        }
+
+      }
+
+    }
+
         stage('Run Playwright Tests') {
             steps {
                 catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
@@ -53,7 +67,7 @@ pipeline {
         always {
 
             emailext(
-                to: 'jagdish.chavare@theonetechnologies.co.in',
+                to: 'your-email@example.com',
                 subject: "Playwright Allure Report - Build #${env.BUILD_NUMBER} - ${currentBuild.currentResult}",
                 body: """
 <html>
