@@ -55,7 +55,7 @@ export class ContactUs {
         });
         await this.SubmitButton.click();
         console.log(this.page.url());
-        await this.page.screenshot({ path: 'after-submit.png', fullPage: true });
+
     }
 
     async verifySuccessMessage() {

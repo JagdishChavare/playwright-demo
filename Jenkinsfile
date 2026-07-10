@@ -67,7 +67,7 @@ pipeline {
         always {
 
             emailext(
-                to: 'your-email@example.com',
+                to: 'jagdish.chavare@theonetechnologies.co.in',
                 subject: "Playwright Allure Report - Build #${env.BUILD_NUMBER} - ${currentBuild.currentResult}",
                 body: """
 <html>
